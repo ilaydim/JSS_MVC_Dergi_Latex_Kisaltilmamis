@@ -7,7 +7,7 @@ This section details the technical infrastructure and operational pipeline of th
 
 The high-level structural organization of this Architecture-First pipeline (Section~\ref{sec:introduction}) is illustrated in Figure~\ref{fig:31}. Rather than relying on a monolithic, zero-shot LLM prompt, the system is constructed upon a structured, requirements-driven foundation. Through this pipeline, the Software Requirements Specification (SRS) document is structurally positioned as the ultimate authority and the single source of truth throughout the entire development lifecycle. This foundational perspective is explicitly designed to detect MVC conformance violations in generated artifacts. Consequently, instead of producing disjointed classes and stochastic code snippets, the system synthesizes a traceable and verifiable structural hierarchy grounded directly in the specific constraints of the SRS document.
 
-\begin{figure}[pos=h]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=0.80\linewidth]{images/Figure_1.pdf}
 \caption{Architecture-First Multi-Agent Orchestration Pipeline. The SRS document is parsed by the Requirements Analyst Agent into a rule-based map, decomposed in isolation by three parallel Architect Agents (Model, View, Controller) into the Architectural Map, and passed as read-only constraints through the rule-based Scaffolder to a verification loop between the Reviewer Agent and Fixer Agent.}
@@ -25,7 +25,7 @@ The effectiveness of this structured JSON communication protocol, a commonly use
 
 The operational workflow for requirement extraction is depicted in Figure~\ref{fig:32}. In classical MVC-based development, the requirements analysis phase is where a human architect reads the specification documents, identifies the domain entities, and maps functional requirements to the Model, View, and Controller layers \citep{Reenskaug1979, Gamma1994}. Phase I automates this exact process. To ground every architectural decision in verified requirements and reduce the risk of hallucination, this phase employs Retrieval-Augmented Generation (RAG) \citep{Lewis2020}: rather than relying on the LLM's parametric knowledge, the system dynamically retrieves only the most semantically relevant SRS segments for each architectural query. Initiated via the \texttt{/extract} command, the operational lifecycle of the system begins with the ``SRS Grounding'' phase, which transforms raw textual inputs into structured, machine-actionable architectural data from which the overall structure of the project is derived.
 
-\begin{figure}[pos=h]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=0.80\linewidth]{images/Figure_2.pdf}
 \caption{Phase I: SRS Grounding and Domain Discovery workflow. Raw SRS documents are preprocessed into semantic chunks, indexed in a Retrieval-Augmented Generation (RAG) vector database restricted to verified facts, and synthesized by the Requirements Analyst Agent into the Master Map, the system's single source of truth.}
@@ -54,7 +54,7 @@ In summary, Phase I takes a raw SRS document as input and produces two key outpu
 
 The systematic decomposition of the architectural layers is illustrated in Figure~\ref{fig:33}. This phase implements the architectural design process, facilitating the systematic transformation of the Master Map into a concrete Model-View-Controller (MVC) software architecture. The primary objective is to separate abstract architectural reasoning from concrete code generation as cleanly as possible. Consequently, the specifications for each MVC layer are formalized into structured JSON artifacts, bounded by their respective architectural responsibilities. This decomposition is orchestrated by three highly specialized generative agents, the Model, View, and Controller Architect Agents, which aim to enforce the isolation of the system's data structures, presentation layers, and business logic, respectively.
 
-\begin{figure}[pos=h]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=0.80\linewidth]{images/Figure_3.pdf}
 \caption{Phase II: Agent-Driven MVC Component Extraction process. The Master Map is decomposed in parallel by three specialized Architect Agents, Model, View, and Controller, each extracting its respective architectural layer, and the resulting outputs are consolidated into the Architectural Map, a structured Model-View-Controller (MVC) JSON artifact ready for implementation.}
@@ -78,7 +78,7 @@ In classical MVC development, the implementation phase is where a human develope
 
 The Rule-Based Project Scaffolding step acts as a critical safety perimeter, bridging the abstract architectural blueprint and the concrete file system. Initiated via the \texttt{/scaffold} command, the project's directory hierarchy and foundational class skeletons are synthesized using strict, rule-based algorithms, entirely independent of LLM intervention. This rule-based execution is designed to ensure that all file names, class definitions, and directory trees align with the predefined architectural artifacts. Consequently, structural inconsistencies at the file system level are reduced, providing the developer with a structurally aligned project scaffold intended to support MVC compliance with the SRS.
 
-\begin{figure}[pos=h]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=0.80\linewidth]{images/Figure_4.pdf}
 \caption{Phase III: Rule-Based Scaffolding and Code Generation workflow. The Structured JSON Artifacts are converted into empty class skeletons by the rule-based Scaffolder via the \texttt{/scaffold} command, which are then populated with Local SRS Segments and MVC Contextual Awareness by the Controlled Code Generator via the \texttt{/generate\_code} command to produce the production-ready codebase.}
@@ -97,7 +97,7 @@ In summary, Phase III takes the \texttt{architecture\_map.json} artifact from Ph
 
 In classical MVC development, ensuring that an implementation respects layer boundaries is the human reviewer's responsibility: code review is where violations such as a View directly accessing a Model are caught before integration \citep{Gamma1994}. Phase IV automates this exact responsibility, extended in this study to include violation categories specific to this system's Controller-centric design, such as business logic displaced outside the Controller (Section~\ref{sec:experiment}). The autonomous verification and remediation cycle is illustrated in Figure~\ref{fig:35}. This phase, characterized by autonomous error detection and self-healing capabilities, represents one of the principal contributions of the \textit{MVC Test Orchestrator}. Beyond generating architecturally compliant scaffolds and implementations, the system continuously monitors the codebase for adherence to the predefined architectural constraints. By filtering stochastic LLM outputs through a rule-based validation mechanism, this phase detects and repairs selected MVC layer violations in the generated artifacts.
 
-\begin{figure}[pos=h]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=0.80\linewidth]{images/Figure_5.pdf}
 \caption{Phase IV: Automated Auditing and Self-Healing Loop. The implemented codebase is inspected by the Abstract Syntax Tree (AST) Static Analyzer via the \texttt{/audit} command, whose violation data is triaged by the Reviewer Agent; the Fixer Agent then patches the code under Architectural Map constraints via the \texttt{/fix} recommendation, subject to Human-in-the-Loop (HITL) validation before the approved patch returns to the codebase.}
@@ -117,7 +117,7 @@ In summary, Phase IV takes the generated codebase from Phase III as input and pr
 
 The balanced interaction between human expertise and automated processes is depicted in Figure~\ref{fig:36}. The proposed methodology embeds human strategic governance into the generative loop. Rather than functioning as an opaque, fully autonomous black-box, the \textit{MVC Test Orchestrator} implements a structured Human-in-the-Loop (HITL) paradigm. This architecture formalizes an iterative control mechanism between the developer and the multi-agent system. At its core, this approach provides checkpoints at which a developer may inspect, reject, or edit intermediate artifacts before the pipeline advances, offering a mechanism to align the generative throughput of LLMs with the strategic oversight and judgment of human software engineers.
 
-\begin{figure}[pos=h]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=0.62\linewidth]{images/Figure_6.pdf}
 \caption{Strategic Human-in-the-Loop Governance Protocol. The Human Software Engineer exercises governance over the Human Control Gate, which admits Multi-Agent System Artifacts through a gating protocol and either validates them into approved project code or returns veto and audit rationales back to the artifacts for revision.}
@@ -131,7 +131,7 @@ The HITL mechanism acts as a structured gating protocol at critical points withi
 Each pipeline phase produces a structured, machine-readable artifact that serves as the sole communication contract between successive agents. Table~\ref{tab:artifact_flow} consolidates these artifacts: the phase in which each is generated (with a reference to the corresponding workflow figure), its contents, and the downstream component that consumes it. This table is used as the unified reference throughout Section~\ref{sec:experiment} and Section~\ref{sec:results}, replacing repeated inline file-name citations.
 
 % --- ARTIFACT FLOW TABLE ---
-\begin{table}[pos=h]
+\begin{table}[htbp]
 \centering
 \caption{Inter-phase artifact flow: structured outputs generated and consumed across pipeline phases.}
 \label{tab:artifact_flow}
@@ -140,11 +140,11 @@ Each pipeline phase produces a structured, machine-readable artifact that serves
 \toprule
 \textbf{Artifact (File Name)} & \textbf{Generated In} & \textbf{Contents} & \textbf{Used In} \\
 \midrule
-Requirements Analysis Artifact \newline (\texttt{requirements\_analysis.json}) & Phase I (Fig.~\ref{fig:32}) & Extracted domain entities and system functions synthesized from the SRS by the Requirements Analyst Agent & Phase II --- Architect Agents \\
+Requirements Analysis Artifact \newline (\texttt{requirements\_\allowbreak analysis.json}) & Phase I (Fig.~\ref{fig:32}) & Extracted domain entities and system functions synthesized from the SRS by the Requirements Analyst Agent & Phase II --- Architect Agents \\
 \midrule
-Architectural Map Artifact \newline (\texttt{architecture\_map.json}) & Phase II (Fig.~\ref{fig:33}) & MVC component definitions (Model, View, Controller) produced by the three Architect Agents & Phase III --- Scaffolder \\
+Architectural Map Artifact \newline (\texttt{architecture\_\allowbreak map.json}) & Phase II (Fig.~\ref{fig:33}) & MVC component definitions (Model, View, Controller) produced by the three Architect Agents & Phase III --- Scaffolder \\
 \midrule
-Scaffolded Codebase Artifact & Phase III (Fig.~\ref{fig:34}) & MVC directory structure with class skeletons and template files generated systematically from \texttt{architecture\_map.json} & Phase IV --- AST-based static analyzer \\
+Scaffolded Codebase Artifact & Phase III (Fig.~\ref{fig:34}) & MVC directory structure with class skeletons and template files generated systematically from \texttt{architecture\_\allowbreak map.json} & Phase IV --- AST-based static analyzer \\
 \midrule
 Violation Report Artifact \newline (\texttt{violations.json}) & Phase IV (Fig.~\ref{fig:35}) & Detected architectural violations with severity levels produced by the AST-based static analyzer & Phase IV --- Fixer Agent \\
 \bottomrule

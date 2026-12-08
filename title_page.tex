@@ -1,0 +1,83 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+
+\begin{document}
+
+\begin{center}
+{\Large\bfseries From Requirements to Self-Healing Code: Grounded Extraction, Generation, and Compliance Enforcement for MVC-Based Python Applications\par}
+\vspace{1.5em}
+{\large Title Page}
+\end{center}
+
+\section*{Authors}
+
+{\.{I}}layda Dim$^{1}$, Yaren Saklavc\i$^{1}$, Kaan Aytekin$^{1}$, Murat Karakaya$^{1,*}$
+
+$^{1}$Software Engineering Department, TED University, Ankara, Turkey
+
+\begin{tabular}{@{}lll@{}}
+{\.{I}}layda Dim & \href{mailto:ilayda.dim@tedu.edu.tr}{ilayda.dim@tedu.edu.tr} & ORCID: 0009-0006-4829-5452 \\
+Yaren Saklavc\i & \href{mailto:yaren.saklavci@tedu.edu.tr}{yaren.saklavci@tedu.edu.tr} & ORCID: 0009-0006-7148-5799 \\
+Kaan Aytekin & \href{mailto:kaan.aytekin@tedu.edu.tr}{kaan.aytekin@tedu.edu.tr} & ORCID: 0009-0004-3176-6591 \\
+Murat Karakaya & \href{mailto:murat.karakaya@tedu.edu.tr}{murat.karakaya@tedu.edu.tr} & ORCID: 0000-0002-9542-6965 \\
+\end{tabular}
+
+$^{*}$Corresponding author: Murat Karakaya, \href{mailto:murat.karakaya@tedu.edu.tr}{murat.karakaya@tedu.edu.tr}
+
+\section*{Acknowledgements}
+
+This work is an academic extension of a project developed as part of the ``SENG 472 - LLM-Powered Software'' course offered by the Department of Software Engineering at TED University. We also thank the expert software engineers who participated in the system's evaluation phase and scored the architectural designs, as well as the students of the TED University SENG 214 course who provided the SRS datasets that formed the foundation of this project.
+
+\section*{Declarations}
+
+\subsection*{Funding}
+This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
+
+\subsection*{Competing interests}
+% TODO: confirm with all authors.
+The authors declare that they have no competing interests.
+
+\subsection*{Ethics approval and consent to participate}
+The Software Requirements Specification (SRS) documents were obtained with permission from student projects in the TED University SENG 214 course and were used solely as technical artifacts; no personal data about students or expert evaluators were collected or reported. Expert evaluators participated voluntarily.
+
+\subsection*{Consent for publication}
+Not applicable.
+
+\subsection*{Data availability}
+The SRS documents used in this study were sourced from
+student projects and cannot be shared due to
+privacy constraints. Descriptive metadata for all 20 documents,
+including page count, character count, token count, and
+requirement count, is provided in
+Table~2.  The source code of the \textit{MVC
+Test Orchestrator} is publicly available at
+\url{https://github.com/ilaydim/MVC_Test_Orchestrator_V1.2}, which also
+hosts the complete, disaggregated raw expert-scoring data
+(\texttt{expertscore.csv}) underlying the ACES results in Section~5 and
+the fault-injection ground-truth data (\texttt{injected\_violations.csv})
+underlying the VDR/ACP and RSDA/RSR\textsubscript{e2e} results in
+Section~5. An archived, version-stable snapshot corresponding to the
+results reported in this article is deposited at
+\url{https://doi.org/10.5281/zenodo.23648763} (release
+v1.3-emse-submission, commit 57e2aad).
+
+\subsection*{Code availability}
+The source code of the \textit{MVC Test Orchestrator} is publicly available at \url{https://github.com/ilaydim/MVC_Test_Orchestrator_V1.2}; an archived snapshot is available at \url{https://doi.org/10.5281/zenodo.23648763}.
+
+\subsection*{Author contributions}
+\textbf{\.{I}layda Dim:} Conceptualization, Formal analysis, Investigation, Methodology, Resources, Software, Validation, Writing -- original draft, Writing -- review and editing. \textbf{Yaren Saklavc\i:} Conceptualization, Data curation, Formal analysis, Investigation, Methodology, Resources, Software, Writing -- original draft, Writing -- review and editing. \textbf{Kaan Aytekin:} Conceptualization, Formal analysis, Investigation, Methodology, Resources, Software, Visualization, Writing -- original draft, Writing -- review and editing. \textbf{Murat Karakaya:} Project administration, Supervision, Writing -- review and editing.
+
+\subsection*{Use of generative AI in manuscript preparation}
+During the preparation of this work the authors used 
+Claude (Anthropic) in order to support manuscript 
+writing, language editing, and revision. After using 
+this tool, the authors reviewed and edited the content 
+as needed and take full responsibility for the content 
+of the published article.
+
+\end{document}

@@ -26,13 +26,14 @@ with AST-based verification (Phase IV). To quantify the system’s ability to co
 To objectively evaluate the human-AI agreement and populate the Architectural Component Extraction Score (ACES), a validation protocol was implemented in which expert software engineers evaluated the autonomously generated MVC components using a structured, multi-dimensional Evaluation Rubric. The HITL checkpoints were available at each phase boundary but were not exercised during these experiments; the pipeline was executed in fully automated mode to isolate the system's autonomous capabilities. Accordingly, this study does not estimate the effect of human intervention on output quality, time, or acceptance.
 
 % --- DATASET TABLE ---
-\begin{table}[pos=h]
+\begin{table}[htbp]
 \centering
 \caption{Descriptive metadata of the 20 Software Requirements Specification (SRS) documents used in the experiments.}
 \label{tab:srs_dataset}
-\begin{tabular}{llcccc}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{l>{\raggedright\arraybackslash}p{4.3cm}cccc}
 \toprule
-\textbf{SRS ID} & \textbf{SRS Title} & \textbf{Pages} & \textbf{Characters} & \textbf{Tokens} & \textbf{Requirements} \\
+\textbf{SRS ID} & \textbf{SRS Title} & \textbf{Pages} & \textbf{Chars.} & \textbf{Tokens} & \textbf{Reqs.} \\
 \midrule
 SRS \#1  & Online Rent a Car                             & 26 & 33384 & 6518  & 62 \\
 SRS \#2  & Human Resources Management System             & 47 & 73860 & 14724 & 71 \\
@@ -119,7 +120,7 @@ To objectively measure the system's ability to isolate architectural components 
 \textbf{Architectural Component Extraction Score (ACES):} As described in Phase II (Fig.~\ref{fig:33}), the Architect Agents produce the Architectural Map Artifact (Table~\ref{tab:artifact_flow}), which is subjected to rigorous peer review by a panel of five expert software engineers. Relying on the original SRS documents as the baseline truth, the experts evaluate the autonomously extracted components. To ensure objective and standardized scoring, evaluations are conducted using a structured 0-5 Likert-scale rubric, detailed in Table~\ref{tab:evaluation_rubric}.
 
 % --- MASTER RUBRIC TABLE ---
-\begin{table}[pos=h]
+\begin{table}[htbp]
 \centering
 \caption{The structured evaluation rubric used by expert software engineers to assess Model, Controller, and View Extraction Score.}
 \label{tab:evaluation_rubric}
@@ -128,21 +129,21 @@ To objectively measure the system's ability to isolate architectural components 
 \toprule
 \textbf{Metric / Criterion} & \textbf{Description} & \textbf{Scale} \\
 \midrule
-\multicolumn{3}{@{}l}{\textbf{Model Extraction Score (MES):} Ability to isolate data structures and domain entities.} \\
+\multicolumn{3}{@{}p{\linewidth}@{}}{\textbf{Model Extraction Score (MES):} Ability to isolate data structures and domain entities.} \\
 \midrule
 Entity Extraction & Identification of all core actors and objects (e.g., User, Order) from the SRS. & 0-5 \\
 Attribute Accuracy & Alignment of model fields and data types with the documented requirements. & 0-5 \\
 Relationship Logic & Logical establishment of relational dependencies (1-N, N-M) between models. & 0-5 \\
 Naming Consistency & Adherence of nomenclature to SRS terminology and technical standards (e.g., PEP 8). & 0-5 \\
 \midrule
-\multicolumn{3}{@{}l}{\textbf{Controller Extraction Score (CES):} Ability to manage business logic and coordination.} \\
+\multicolumn{3}{@{}p{\linewidth}@{}}{\textbf{Controller Extraction Score (CES):} Ability to manage business logic and coordination.} \\
 \midrule
 Action Definition & Accurate translation of SRS workflows into specific controller actions (e.g., Create, List). & 0-5 \\
 M-V-C Linkage & Correct orchestration between Model data utilization and View redirection. & 0-5 \\
 Separation of Concerns & Clear isolation of business logic within the Controller, preventing layer leakage. & 0-5 \\
 Functional Completeness & Exhaustive representation of core business workflows (critical paths) as actions. & 0-5 \\
 \midrule
-\multicolumn{3}{@{}l}{\textbf{View Extraction Score (VES):} Ability to abstract user touchpoints and presentation logic.} \\
+\multicolumn{3}{@{}p{\linewidth}@{}}{\textbf{View Extraction Score (VES):} Ability to abstract user touchpoints and presentation logic.} \\
 \midrule
 Screen Coverage & Comprehensive definition of all primary interfaces mentioned in the SRS (e.g., Dashboard). & 0-5 \\
 User Journey Alignment & Congruence of the screen hierarchy with the documented user stories/steps. & 0-5 \\
@@ -235,7 +236,7 @@ A high CS indicates that the system produces stable, reproducible architectural 
 
 Table~\ref{tab:metric_rq_mapping} consolidates the directional interpretation of all evaluation metrics in a single reference. For each metric the table specifies which RQ it directly addresses and what a high or low value implies about the system's behavior.
 
-\begin{table}[pos=h]
+\begin{table}[htbp]
 \centering
 \caption{Directional interpretation of evaluation metrics with respect to each Research Question.}
 \label{tab:metric_rq_mapping}
@@ -258,7 +259,7 @@ RQ3 & RSDA / RSR\textsubscript{e2e} & Fixer Agent autonomously heals detected vi
 \midrule
 RQ5 & CS & Outputs are stable and reproducible across identical runs; rule-based constraints successfully suppress LLM stochasticity & High run-to-run variance; system cannot serve as a reliable foundation for reproducible software generation \\
 \bottomrule
-\multicolumn{4}{@{}l}{\small $^*$\textit{SER is an error rate: a value of 0\% is optimal; see also the note in Table~\ref{tab:end_to_end_performance}.}} \\
+\multicolumn{4}{@{}p{\linewidth}@{}}{\small $^*$\textit{SER is an error rate: a value of 0\% is optimal; see also the note in Table~\ref{tab:end_to_end_performance}.}} \\
 \end{tabularx}
 \end{table}
 

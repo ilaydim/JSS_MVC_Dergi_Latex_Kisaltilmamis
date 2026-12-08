@@ -17,18 +17,18 @@ This subsection analyzes the operational effectiveness of the system, tracing th
 \toprule
 \textbf{Target RQ} & \textbf{Data Transformation (Input $\rightarrow$ Output)} & \textbf{Evaluated Metric} & \textbf{Rate (\%)} \\
 \midrule
-\textbf{RQ1} (Extraction)  & Raw SRS $\rightarrow$ \texttt{requirements\_analysis.json}$^\dagger$          & Semantic Consistency (BERTScore) & 80.8 \\
-\textbf{RQ1} (Extraction)  & \texttt{requirements\_analysis.json}$^\dagger$ $\rightarrow$ \texttt{architecture\_map.json}$^\dagger$ & Component Extraction (ACES, Eq.~\ref{eq:accuracy_score})      & 74.0 \\
-\textbf{RQ2} (Compliance)  & \texttt{architecture\_map.json}$^\dagger$ $\rightarrow$ Directory Structure & Scaffolder Error Rate (SER*,  Eq.~\ref{eq:ser}) & 0.0 \\
-\textbf{RQ2} (Compliance)  & Codebase $\rightarrow$ \texttt{violations.json}$^\dagger$          & Violation Detection Recall (VDR, Eq.~\ref{eq:vdr})        & 98.8 \\
-\textbf{RQ2} (Compliance)  & Codebase $\rightarrow$ \texttt{violations.json}$^\dagger$          & Alert Confirmation Precision (ACP, Eq.~\ref{eq:acp})        & 96.2 \\
-\textbf{RQ3} (Remediation) & \texttt{violations.json}$^\dagger$ $\rightarrow$ Refactored Code   & Repair Success among Detected Alerts (RSDA, Eq.~\ref{eq:rsda})        & 92.6 \\
-\textbf{RQ4} (Validation)  & Expert Rubric Scores $\rightarrow$ Inter-Rater Reliability      & Human-AI Agreement (ICC(A,5))        & 94.2$^\ddagger$ \\
+\textbf{RQ1} (Extraction)  & Raw SRS $\rightarrow$ \texttt{requirements\_analysis.json}$^{a}$          & Semantic Consistency (BERTScore) & 80.8 \\
+\textbf{RQ1} (Extraction)  & \texttt{requirements\_analysis.json}$^{a}$ $\rightarrow$ \texttt{architecture\_map.json}$^{a}$ & Component Extraction (ACES, Eq.~\ref{eq:accuracy_score})      & 74.0 \\
+\textbf{RQ2} (Compliance)  & \texttt{architecture\_map.json}$^{a}$ $\rightarrow$ Directory Structure & Scaffolder Error Rate (SER*,  Eq.~\ref{eq:ser}) & 0.0 \\
+\textbf{RQ2} (Compliance)  & Codebase $\rightarrow$ \texttt{violations.json}$^{a}$          & Violation Detection Recall (VDR, Eq.~\ref{eq:vdr})        & 98.8 \\
+\textbf{RQ2} (Compliance)  & Codebase $\rightarrow$ \texttt{violations.json}$^{a}$          & Alert Confirmation Precision (ACP, Eq.~\ref{eq:acp})        & 96.2 \\
+\textbf{RQ3} (Remediation) & \texttt{violations.json}$^{a}$ $\rightarrow$ Refactored Code   & Repair Success among Detected Alerts (RSDA, Eq.~\ref{eq:rsda})        & 92.6 \\
+\textbf{RQ4} (Validation)  & Expert Rubric Scores $\rightarrow$ Inter-Rater Reliability      & Human-AI Agreement (ICC(A,5))        & 94.2$^{b}$ \\
 \textbf{RQ5} (Consistency) & Multiple Iterations $\rightarrow$ Variance Analysis      & Consistency Score (CS, Eq.~\ref{eq:cs})           & 70.6 \\
 \bottomrule
-\multicolumn{4}{@{}l}{\small \textit{*Note: As SER represents an error rate, a lower value denotes higher architectural compliance.}} \\
-\multicolumn{4}{@{}l}{\small $^\dagger$\textit{See Table~\ref{tab:artifact_flow} for artifact contents, generation phase, and downstream consumer.}} \\
-\multicolumn{4}{@{}l}{\small $^\ddagger$\textit{ICC(A,5) coefficient (0.942) $\times$ 100 for tabular consistency; see Section~\ref{sec:discussion_rq4} for the underlying coefficient and 95\% CI.}} \\
+\multicolumn{4}{@{}p{\linewidth}@{}}{\small \textit{*Note: As SER represents an error rate, a lower value denotes higher architectural compliance.}} \\
+\multicolumn{4}{@{}p{\linewidth}@{}}{\small $^{a}$\textit{See Table~\ref{tab:artifact_flow} for artifact contents, generation phase, and downstream consumer.}} \\
+\multicolumn{4}{@{}p{\linewidth}@{}}{\small $^{b}$\textit{ICC(A,5) coefficient (0.942) $\times$ 100 for tabular consistency; see Section~\ref{sec:discussion_rq4} for the underlying coefficient and 95\% CI.}} \\
 \end{tabularx}
 \end{table}
 
@@ -53,8 +53,8 @@ Overall CS (\%)                  & 70.622 & 10.520 & 72.095 & 53.040--93.330  & 
 \quad View CS (\%)               & 59.656 & 12.305 & 61.250 & 42.850--80.000  & [53.897, 65.415] \\
 \quad Controller CS (\%)         & 72.199 & 12.943 & 75.000 & 50.000--100.000 & [66.142, 78.256] \\
 \bottomrule
-\multicolumn{6}{@{}l}{\small $^*$\textit{ACES summary computed as the mean of the Overall ACES column in Table~\ref{tab:rq1_results}.}} \\
-\multicolumn{6}{@{}l}{\small \textit{All values computed from the per-SRS scores in Tables~\ref{tab:rq1_results}, \ref{tab:execution_results}, and~\ref{tab:consistency_results}.}} \\
+\multicolumn{6}{@{}p{\linewidth}@{}}{\small $^*$\textit{ACES summary computed as the mean of the Overall ACES column in Table~\ref{tab:rq1_results}.}} \\
+\multicolumn{6}{@{}p{\linewidth}@{}}{\small \textit{All values computed from the per-SRS scores in Tables~\ref{tab:rq1_results}, \ref{tab:execution_results}, and~\ref{tab:consistency_results}.}} \\
 \end{tabular*}
 \end{table}
 
@@ -70,11 +70,12 @@ To directly address \textbf{RQ1}, this section evaluates the system's precision 
 \caption{Performance metrics across 20 SRS documents, demonstrating semantic consistency (BERTScore) and component extraction score (0-5 scale).}
 \label{tab:rq1_results}
 \renewcommand{\arraystretch}{1.1} 
+\setlength{\tabcolsep}{3pt}
 \begin{tabular}{lccccc}
 \toprule
-\textbf{SRS Number} & \textbf{Semantic Consistency} & \multicolumn{3}{c}{\textbf{Expert Validation (ACES, 0-5)}} & \textbf{Overall} \\
+\textbf{SRS} & \textbf{Semantic} & \multicolumn{3}{c}{\textbf{Expert Validation (ACES, 0-5)}} & \textbf{Overall} \\
 \cmidrule(lr){3-5}
-& \textbf{BERTScore} & \textbf{Model (MES)} & \textbf{View (VES)} & \textbf{Controller (CES)} & \textbf{ACES} \\
+\textbf{No.} & \textbf{Consistency} & \makecell{\textbf{Model}\\\textbf{(MES)}} & \makecell{\textbf{View}\\\textbf{(VES)}} & \makecell{\textbf{Controller}\\\textbf{(CES)}} & \textbf{ACES} \\
 \midrule
 \textbf{SRS \#1}  & 0.7845 & 4.25 & 4.55 & 4.40 & 4.40 \\
 \textbf{SRS \#2}  & 0.8087 & 2.70 & 3.75 & 2.70 & 3.05 \\
@@ -97,7 +98,7 @@ To directly address \textbf{RQ1}, this section evaluates the system's precision 
 \textbf{SRS \#19} & 0.8338 & 3.15 & 4.75 & 4.10 & 4.00 \\
 \textbf{SRS \#20} & 0.8127 & 3.45 & 4.30 & 4.50 & 4.08 \\
 \bottomrule
-\multicolumn{6}{@{}l}{\small \textit{Overall is the unweighted mean of the Model (MES), View (VES), and Controller (CES) scores.}} \\
+\multicolumn{6}{@{}p{\linewidth}@{}}{\small \textit{Overall is the unweighted mean of the Model (MES), View (VES), and Controller (CES) scores.}} \\
 \end{tabular}
 \end{table}
 
@@ -120,31 +121,32 @@ While the initial metrics assess the system's abstract design capabilities, the 
 \caption{Technical execution and remediation performance addressing compliance and self-healing, measured against the fault-injection ground truth (406 injected violations across 20 SRS documents; TP = true positives, FP = false positives).}
 \label{tab:execution_results}
 \renewcommand{\arraystretch}{1.2}
+\setlength{\tabcolsep}{3pt}
 \begin{tabular}{lccccccccc}
 \toprule
 \textbf{SRS} & \textbf{SER} & \textbf{Injected} & \textbf{TP} & \textbf{FP} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} & \textbf{RSDA} & \textbf{RSR\textsubscript{e2e}} \\
-\textbf{Number} & \textbf{(\%)} & & & & \textbf{(\%)} & \textbf{(\%)} & \textbf{(\%)} & \textbf{(\%)} & \textbf{(\%)} \\
+\textbf{No.} & \textbf{(\%)} & & & & \textbf{(\%)} & \textbf{(\%)} & \textbf{(\%)} & \textbf{(\%)} & \textbf{(\%)} \\
 \midrule
-\textbf{SRS \#1}  & 0 & 21 & 21 & 1 & 95.5 & 100.0 & 97.7 & 95.2 & 95.2 \\
-\textbf{SRS \#2}  & 0 & 24 & 23 & 1 & 95.8 & 95.8 & 95.8 & 87.0 & 83.3 \\
-\textbf{SRS \#3}  & 0 & 17 & 17 & 0 & 100.0 & 100.0 & 100.0 & 94.1 & 94.1 \\
-\textbf{SRS \#4}  & 0 & 21 & 20 & 1 & 95.2 & 95.2 & 95.2 & 95.0 & 90.5 \\
-\textbf{SRS \#5}  & 0 & 20 & 20 & 1 & 95.2 & 100.0 & 97.6 & 95.0 & 95.0 \\
-\textbf{SRS \#6}  & 0 & 20 & 19 & 1 & 95.0 & 95.0 & 95.0 & 84.2 & 80.0 \\
-\textbf{SRS \#7}  & 0 & 18 & 18 & 0 & 100.0 & 100.0 & 100.0 & 100.0 & 100.0 \\
-\textbf{SRS \#8}  & 0 & 20 & 20 & 1 & 95.2 & 100.0 & 97.6 & 85.0 & 85.0 \\
-\textbf{SRS \#9}  & 0 & 21 & 20 & 1 & 95.2 & 95.2 & 95.2 & 90.0 & 85.7 \\
-\textbf{SRS \#10} & 0 & 21 & 21 & 1 & 95.5 & 100.0 & 97.7 & 95.2 & 95.2 \\
-\textbf{SRS \#11} & 0 & 24 & 24 & 0 & 100.0 & 100.0 & 100.0 & 95.8 & 95.8 \\
-\textbf{SRS \#12} & 0 & 17 & 17 & 1 & 94.4 & 100.0 & 97.1 & 88.2 & 88.2 \\
-\textbf{SRS \#13} & 0 & 20 & 20 & 1 & 95.2 & 100.0 & 97.6 & 95.0 & 95.0 \\
-\textbf{SRS \#14} & 0 & 20 & 19 & 1 & 95.0 & 95.0 & 95.0 & 84.2 & 80.0 \\
-\textbf{SRS \#15} & 0 & 18 & 18 & 1 & 94.7 & 100.0 & 97.3 & 94.4 & 94.4 \\
-\textbf{SRS \#16} & 0 & 20 & 20 & 1 & 95.2 & 100.0 & 97.6 & 95.0 & 95.0 \\
-\textbf{SRS \#17} & 0 & 21 & 21 & 0 & 100.0 & 100.0 & 100.0 & 100.0 & 100.0 \\
-\textbf{SRS \#18} & 0 & 17 & 17 & 1 & 94.4 & 100.0 & 97.1 & 88.2 & 88.2 \\
-\textbf{SRS \#19} & 0 & 22 & 22 & 1 & 95.7 & 100.0 & 97.8 & 95.5 & 95.5 \\
-\textbf{SRS \#20} & 0 & 24 & 24 & 1 & 96.0 & 100.0 & 98.0 & 95.8 & 95.8 \\
+\textbf{\#1}  & 0 & 21 & 21 & 1 & 95.5 & 100.0 & 97.7 & 95.2 & 95.2 \\
+\textbf{\#2}  & 0 & 24 & 23 & 1 & 95.8 & 95.8 & 95.8 & 87.0 & 83.3 \\
+\textbf{\#3}  & 0 & 17 & 17 & 0 & 100.0 & 100.0 & 100.0 & 94.1 & 94.1 \\
+\textbf{\#4}  & 0 & 21 & 20 & 1 & 95.2 & 95.2 & 95.2 & 95.0 & 90.5 \\
+\textbf{\#5}  & 0 & 20 & 20 & 1 & 95.2 & 100.0 & 97.6 & 95.0 & 95.0 \\
+\textbf{\#6}  & 0 & 20 & 19 & 1 & 95.0 & 95.0 & 95.0 & 84.2 & 80.0 \\
+\textbf{\#7}  & 0 & 18 & 18 & 0 & 100.0 & 100.0 & 100.0 & 100.0 & 100.0 \\
+\textbf{\#8}  & 0 & 20 & 20 & 1 & 95.2 & 100.0 & 97.6 & 85.0 & 85.0 \\
+\textbf{\#9}  & 0 & 21 & 20 & 1 & 95.2 & 95.2 & 95.2 & 90.0 & 85.7 \\
+\textbf{\#10} & 0 & 21 & 21 & 1 & 95.5 & 100.0 & 97.7 & 95.2 & 95.2 \\
+\textbf{\#11} & 0 & 24 & 24 & 0 & 100.0 & 100.0 & 100.0 & 95.8 & 95.8 \\
+\textbf{\#12} & 0 & 17 & 17 & 1 & 94.4 & 100.0 & 97.1 & 88.2 & 88.2 \\
+\textbf{\#13} & 0 & 20 & 20 & 1 & 95.2 & 100.0 & 97.6 & 95.0 & 95.0 \\
+\textbf{\#14} & 0 & 20 & 19 & 1 & 95.0 & 95.0 & 95.0 & 84.2 & 80.0 \\
+\textbf{\#15} & 0 & 18 & 18 & 1 & 94.7 & 100.0 & 97.3 & 94.4 & 94.4 \\
+\textbf{\#16} & 0 & 20 & 20 & 1 & 95.2 & 100.0 & 97.6 & 95.0 & 95.0 \\
+\textbf{\#17} & 0 & 21 & 21 & 0 & 100.0 & 100.0 & 100.0 & 100.0 & 100.0 \\
+\textbf{\#18} & 0 & 17 & 17 & 1 & 94.4 & 100.0 & 97.1 & 88.2 & 88.2 \\
+\textbf{\#19} & 0 & 22 & 22 & 1 & 95.7 & 100.0 & 97.8 & 95.5 & 95.5 \\
+\textbf{\#20} & 0 & 24 & 24 & 1 & 96.0 & 100.0 & 98.0 & 95.8 & 95.8 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -168,9 +170,10 @@ To address the built-in stochastic variability of Large Language Models, a multi
 \caption{System consistency and variance analysis (CS) across three independent iterations for each SRS document.}
 \label{tab:consistency_results}
 \renewcommand{\arraystretch}{1.1} 
+\setlength{\tabcolsep}{3pt}
 \begin{tabular}{lcccc}
 \toprule
-\textbf{SRS Number} & \textbf{Model (CS-M \%)} & \textbf{View (CS-V \%)} & \textbf{Controller (CS-C \%)} & \textbf{Overall CS (\%)} \\
+\makecell{\textbf{SRS}\\\textbf{Number}} & \makecell{\textbf{Model}\\\textbf{(CS-M \%)}} & \makecell{\textbf{View}\\\textbf{(CS-V \%)}} & \makecell{\textbf{Controller}\\\textbf{(CS-C \%)}} & \makecell{\textbf{Overall}\\\textbf{CS (\%)}} \\
 \midrule
 \textbf{SRS \#1}  & 75.00 & 44.44 & 66.66 & 60.87 \\
 \textbf{SRS \#2}  & 75.00 & 43.00 & 60.00 & 53.04 \\
