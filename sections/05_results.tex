@@ -24,7 +24,7 @@ This subsection analyzes the operational effectiveness of the system, tracing th
 \textbf{RQ2} (Compliance)  & Codebase $\rightarrow$ \texttt{violations.json}$^{a}$          & Alert Confirmation Precision (ACP, Eq.~\ref{eq:acp})        & 96.2 \\
 \textbf{RQ3} (Remediation) & \texttt{violations.json}$^{a}$ $\rightarrow$ Refactored Code   & Repair Success among Detected Alerts (RSDA, Eq.~\ref{eq:rsda})        & 92.6 \\
 \textbf{RQ4} (Validation)  & Expert Rubric Scores $\rightarrow$ Inter-Rater Reliability      & Human-AI Agreement (ICC(A,5))        & 94.2$^{b}$ \\
-\textbf{RQ5} (Consistency) & Multiple Iterations $\rightarrow$ Variance Analysis      & Consistency Score (CS, Eq.~\ref{eq:cs})           & 70.6 \\
+\textbf{RQ5} (Consistency) & Multiple Iterations $\rightarrow$ Variance Analysis      & Consistency Score (CS, Eq.~\ref{eq:cs})           & 71.3 \\
 \bottomrule
 \multicolumn{4}{@{}p{\linewidth}@{}}{\small \textit{*Note: As SER represents an error rate, a lower value denotes higher architectural compliance.}} \\
 \multicolumn{4}{@{}p{\linewidth}@{}}{\small $^{a}$\textit{See Table~\ref{tab:artifact_flow} for artifact contents, generation phase, and downstream consumer.}} \\
@@ -48,7 +48,7 @@ ACES (0--5)$^*$                  & 3.6995 & 0.3556 & 3.6850 & 3.0500--4.4000 & [
 VDR (\%)                         & 98.810 & 2.120  & 100.000 & 95.000--100.000 & [97.818, 99.802] \\
 ACP (\%)                         & 96.160 & 2.010  & 95.200 & 94.400--100.000 & [95.219, 97.101] \\
 RSDA (\%)                        & 92.640 & 4.900  & 95.000 & 84.200--100.000 & [90.347, 94.933] \\
-Overall CS (\%)                  & 70.622 & 10.520 & 72.095 & 53.040--93.330  & [65.698, 75.545] \\
+Overall CS (\%)                  & 71.304 & 10.159 & 73.332 & 57.403--93.333  & [66.550, 76.059] \\
 \quad Model CS (\%)              & 82.058 & 10.335 & 80.000 & 66.660--100.000 & [77.221, 86.895] \\
 \quad View CS (\%)               & 59.656 & 12.305 & 61.250 & 42.850--80.000  & [53.897, 65.415] \\
 \quad Controller CS (\%)         & 72.199 & 12.943 & 75.000 & 50.000--100.000 & [66.142, 78.256] \\
@@ -58,7 +58,7 @@ Overall CS (\%)                  & 70.622 & 10.520 & 72.095 & 53.040--93.330  & 
 \end{tabular*}
 \end{table}
 
-Across the 20 SRS documents, the macro-average BERTScore was 0.808 (SD\,=\,0.031; 95\% CI 0.793--0.822). Table~\ref{tab:descriptive_stats} reports the corresponding dispersion statistics (SD, median, min--max, 95\% CI) for the violation-detection and repair-success metrics summarized in Table~\ref{tab:end_to_end_performance}. The macro-average Overall Consistency Score was 70.6\% (SD\,=\,10.5; 95\% CI 65.7--75.5). These are descriptive SRS-level summaries for the purposive corpus.
+Across the 20 SRS documents, the macro-average BERTScore was 0.808 (SD\,=\,0.031; 95\% CI 0.793--0.822). Table~\ref{tab:descriptive_stats} reports the corresponding dispersion statistics (SD, median, min--max, 95\% CI) for the violation-detection and repair-success metrics summarized in Table~\ref{tab:end_to_end_performance}. The macro-average Overall Consistency Score was 71.3\% (SD\,=\,10.2; 95\% CI 66.5--76.1). These are descriptive SRS-level summaries for the purposive corpus.
 
 \subsection{RQ1 \& RQ4: Architectural Extraction and Human-AI Agreement}
 
@@ -175,21 +175,21 @@ To address the built-in stochastic variability of Large Language Models, a multi
 \toprule
 \makecell{\textbf{SRS}\\\textbf{Number}} & \makecell{\textbf{Model}\\\textbf{(CS-M \%)}} & \makecell{\textbf{View}\\\textbf{(CS-V \%)}} & \makecell{\textbf{Controller}\\\textbf{(CS-C \%)}} & \makecell{\textbf{Overall}\\\textbf{CS (\%)}} \\
 \midrule
-\textbf{SRS \#1}  & 75.00 & 44.44 & 66.66 & 60.87 \\
-\textbf{SRS \#2}  & 75.00 & 43.00 & 60.00 & 53.04 \\
-\textbf{SRS \#3}  & 75.00 & 80.00 & 100.00& 83.33 \\
-\textbf{SRS \#4}  & 100.00& 67.00 & 59.00 & 71.42 \\
-\textbf{SRS \#5}  & 80.00 & 66.66 & 75.00 & 73.33 \\
-\textbf{SRS \#6}  & 83.33 & 60.00 & 75.00 & 72.77 \\
-\textbf{SRS \#7}  & 75.00 & 50.00 & 66.66 & 63.88 \\
-\textbf{SRS \#8}  & 100.00& 71.42 & 80.00 & 83.80 \\
+\textbf{SRS \#1}  & 75.00 & 44.44 & 66.66 & 62.03 \\
+\textbf{SRS \#2}  & 75.00 & 43.00 & 60.00 & 59.33 \\
+\textbf{SRS \#3}  & 75.00 & 80.00 & 100.00& 85.00 \\
+\textbf{SRS \#4}  & 100.00& 67.00 & 59.00 & 75.33 \\
+\textbf{SRS \#5}  & 80.00 & 66.66 & 75.00 & 73.89 \\
+\textbf{SRS \#6}  & 83.33 & 60.00 & 75.00 & 72.78 \\
+\textbf{SRS \#7}  & 75.00 & 50.00 & 66.66 & 63.89 \\
+\textbf{SRS \#8}  & 100.00& 71.42 & 80.00 & 83.81 \\
 \textbf{SRS \#9}  & 80.00 & 62.50 & 60.00 & 67.50 \\
 \textbf{SRS \#10} & 75.00 & 44.44 & 75.00 & 64.81 \\
-\textbf{SRS \#11} & 85.71 & 66.66 & 80.00 & 77.45 \\
+\textbf{SRS \#11} & 85.71 & 66.66 & 80.00 & 77.46 \\
 \textbf{SRS \#12} & 66.66 & 55.55 & 50.00 & 57.40 \\
 \textbf{SRS \#13} & 100.00& 80.00 & 100.00& 93.33 \\
 \textbf{SRS \#14} & 75.00 & 42.85 & 60.00 & 59.28 \\
-\textbf{SRS \#15} & 80.00 & 66.66 & 75.00 & 73.88 \\
+\textbf{SRS \#15} & 80.00 & 66.66 & 75.00 & 73.89 \\
 \textbf{SRS \#16} & 71.42 & 50.00 & 66.66 & 62.69 \\
 \textbf{SRS \#17} & 83.33 & 60.00 & 80.00 & 74.44 \\
 \textbf{SRS \#18} & 75.00 & 44.44 & 60.00 & 59.81 \\
@@ -200,6 +200,6 @@ To address the built-in stochastic variability of Large Language Models, a multi
 \end{table}
 
 \paragraph{Analysis of Stochastic Mitigation [RQ5]:}
-The data detailed in Table~\ref{tab:consistency_results} provides a descriptive view of run-to-run variability for the recorded Gemini 2.5 Flash configuration. The repeated-run analysis is exploratory and model-specific: three runs per SRS provide a limited descriptive view of variability; they are insufficient to characterize the full output distribution or to generalize across model families, model updates, temperatures, or providers. The three-stage multi-iteration analysis across the dataset yielded an average overall Consistency Score of \textbf{70.6\%} (SD = 10.5\%; 95\% CI [65.7\%, 75.5\%]). 
+The data detailed in Table~\ref{tab:consistency_results} provides a descriptive view of run-to-run variability for the recorded Gemini 2.5 Flash configuration. The repeated-run analysis is exploratory and model-specific: three runs per SRS provide a limited descriptive view of variability; they are insufficient to characterize the full output distribution or to generalize across model families, model updates, temperatures, or providers. The three-stage multi-iteration analysis across the dataset yielded an average overall Consistency Score of \textbf{71.3\%} (SD = 10.2\%; 95\% CI [66.5\%, 76.1\%]). 
 
 Crucially, the analysis reveals layer-specific stability characteristics. The \textbf{Model layer (CS-M)} frequently achieves perfect or near-perfect consistency (e.g., $100\%$ in SRS \#4, \#8, \#13, and \#19), demonstrating that the extraction of core domain entities is highly consistent. While the View and Controller layers exhibit comparatively higher variance, reflecting the LLM's flexibility in naming conventions and abstracting complex workflows, this variance remains tightly constrained within the established architectural perimeters. Ultimately, these findings suggest that, under the conditions tested in this study, the \textit{MVC Test Orchestrator} helps reduce run-to-run architectural variance within established project boundaries, indicating that rule-based constraints can contribute to more reproducible outputs in LLM-assisted development.

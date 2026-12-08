@@ -228,7 +228,7 @@ In an optimal scenario, the system is expected to derive the identical foundatio
 CS = \frac{|S_1 \cap S_2 \cap S_3|}{|S_1 \cup S_2 \cup S_3|} \times 100
 \end{equation}
 
-where $S_1$, $S_2$, and $S_3$ denote the sets of component names produced in the three independent runs for a given SRS document and MVC layer. Component names were compared as extracted from the generated JSON artifacts.
+where $S_1$, $S_2$, and $S_3$ denote the sets of component names produced in the three independent runs for a given SRS document and MVC layer. Component names were compared as extracted from the generated JSON artifacts. The overall CS of an SRS is the unweighted mean of its Model, View and Controller scores.
 
 A high CS indicates that the system produces stable, reproducible architectural blueprints across identical inputs, demonstrating that its rule-based constraint mechanisms effectively counteract the inherent stochasticity of LLMs and providing a positive answer to \textbf{RQ5}. Conversely, a low CS reveals high sensitivity to LLM stochastic variance, indicating that the system's outputs are unreliable across runs and cannot serve as a dependable foundation for reproducible software generation. The aggregate CS across all 20 SRS documents is reported in the final row of Table~\ref{tab:end_to_end_performance}.
 
