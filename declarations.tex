@@ -1,0 +1,55 @@
+% ========================================================
+% STATEMENTS AND DECLARATIONS -- single source
+% Included by main.tex and title_page.tex via \input{declarations}.
+% Each including document must define \declhead{<title>}:
+%   main.tex       -> \bmhead (sn-jnl)
+%   title_page.tex -> \subsection*
+% title_page.tex resolves \ref{...} below from main.aux (xr-hyper),
+% so compile main.tex first.
+% ========================================================
+
+\section*{Statements and Declarations}
+
+\declhead{Funding}
+This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
+
+\declhead{Competing interests}
+The authors declare no competing interests.
+
+\declhead{Ethics approval}
+Ethics approval was not required for this study, as it involved only voluntary expert ratings of software artifacts and no collection of personal or sensitive data. The architectural designs were evaluated by a panel of five expert software engineers who participated voluntarily. The Software Requirements Specification (SRS) documents used in this study were obtained, with permission, from senior-level software engineering capstone projects at TED University and were used anonymously, solely as technical artifacts.
+
+\declhead{Consent to participate}
+Verbal informed consent was obtained from all members of the expert evaluation panel prior to their participation.
+
+\declhead{Consent for publication}
+Not applicable.
+
+\declhead{Data availability}
+The SRS documents used in this study were sourced from
+senior-level software engineering capstone projects and cannot be shared due to
+institutional and authorship constraints. Descriptive metadata for all 20 documents,
+including page count, character count, token count, and
+requirement count, is provided in
+Table~\ref{tab:srs_dataset}. The source code of the \textit{MVC
+Test Orchestrator} is publicly available at
+\url{https://github.com/ilaydim/MVC_Test_Orchestrator_V1.2}, which also
+hosts the complete, disaggregated raw expert-scoring data
+(\texttt{expertscore.csv}) underlying the ACES results in Section~\ref{sec:results} and
+the fault-injection ground-truth data (\texttt{injected\_violations.csv})
+underlying the VDR/ACP and RSDA/RSR\textsubscript{e2e} results in
+Section~\ref{sec:results}. An archived, version-stable snapshot corresponding to the
+results reported in this article is deposited at
+\url{https://doi.org/10.5281/zenodo.25064509} (release
+v1.4-sqj-submission, commit 57e2aad).
+
+\declhead{Code availability}
+The source code of the \textit{MVC Test Orchestrator} is publicly available at \url{https://github.com/ilaydim/MVC_Test_Orchestrator_V1.2}; an archived snapshot (release v1.4-sqj-submission) is available at \url{https://doi.org/10.5281/zenodo.25064509}.
+
+\declhead{Author contributions}
+\textbf{\.{I}layda Dim:} Conceptualization, Formal analysis, Investigation, Methodology, Resources, Software, Validation, Writing -- original draft, Writing -- review and editing. \textbf{Yaren Saklavc\i:} Conceptualization, Data curation, Formal analysis, Investigation, Methodology, Resources, Software, Writing -- original draft, Writing -- review and editing. \textbf{Kaan Aytekin:} Conceptualization, Formal analysis, Investigation, Methodology, Resources, Software, Visualization, Writing -- original draft, Writing -- review and editing. \textbf{Murat Karakaya:} Project administration, Supervision, Writing -- review and editing.
+
+\declhead{Use of generative AI}
+\textit{Generative AI as the object of study.} Gemini 2.5 Flash (Google; model identifier \texttt{gemini-\allowbreak 2.5-\allowbreak flash}) is a component of the \textit{MVC Test Orchestrator} pipeline and is therefore part of the research object of this article: all LLM-generated artifacts analyzed and evaluated in this study (requirements analyses, architectural maps, generated code, audit reports produced by the Reviewer Agent, and repair proposals) were produced by this model during the reported experiments.
+
+\textit{Generative AI in manuscript preparation.} During the preparation of this work the authors used Claude (Anthropic) in order to support manuscript writing, language editing, and revision. After using this tool, the authors reviewed and edited the content as needed and take full responsibility for the content of the published article.

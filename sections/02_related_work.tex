@@ -76,8 +76,7 @@ elements must be explicitly mapped to this abstraction
 
 Recent studies \citep{Fuchs2025, Helmi2025} show that LLM-based
 approaches have significant potential to autonomously extract and
-isolate architectural components from Software Requirement
-Specifications (SRS), thereby addressing manual mapping bottlenecks.
+isolate architectural components from SRS documents, thereby addressing manual mapping bottlenecks.
 To reduce the risk of architectural drift, however, bidirectional
 traceability between documented requirements and code-level structural
 constraints should be coupled with autonomous remediation.
@@ -89,7 +88,7 @@ limitation: they either operate at too low an abstraction level to
 capture MVC-layer violations or require substantial manual
 configuration, undermining automation. The MVC Test Orchestrator
 addresses this gap by combining SRS-grounded requirement analysis with
-automated architectural auditing, eliminating the need for manual
+automated architectural auditing, aiming to reduce the need for manual
 model definition while maintaining developer management through a
 Human-in-the-Loop design. Unlike JITTAC and similar tools, which
 require architects to manually define the target model before analysis
@@ -132,7 +131,7 @@ be insufficient to preserve architectural integrity
 \citep{Dente2026, Zhu2026}. This gap underscores the need for an
 ``architectural orchestrator'' mechanism, one capable of constraining
 the generative output rate of LLMs by establishing a structured,
-bidirectional bridge between Software Requirement Specifications (SRS)
+bidirectional bridge between SRS documents
 and code-level structural constraints, while also including autonomous
 remediation capabilities.
 
@@ -140,7 +139,7 @@ The MVC Test Orchestrator directly addresses this need by imposing
 architectural constraints before code generation begins, grounding each
 generation step in SRS-derived requirements rather than relying on the
 model to infer architectural rules independently. This structural
-approach to constraint enforcement, discussed further in Section~\ref{sec:experiment},
+approach to constraint enforcement, discussed further in Section~\ref{sec:methodology},
 represents a departure from existing LLM coding assistants that lack a
 formal architectural representation \citep{Cervantes2026}.
 
@@ -172,21 +171,21 @@ costly effort \citep{Clements2002}. However, recent advances in Large
 Language Models (LLMs) have enabled the automated extraction of
 architectural entities and their relationships directly from both
 natural-language documentation and source code. By avoiding the need
-for manual modeling, this capability effectively bridges the semantic
-gap and enables the generation of high-fidelity traceability links
+for manual modeling, this capability can help bridge the semantic
+gap and enable the generation of high-fidelity traceability links
 \citep{Fuchs2025}.
 
 These advances provide a solid foundation for the use of
-Retrieval-Augmented Generation (RAG) architectures in software
+RAG architectures in software
 engineering \citep{Hey2025}. In this context, RAG utilizes autonomously
 extracted architectural components and formal requirement
 specifications as a semantic ``grounding'' mechanism. This enables
 thorough verification of code-level architectural integrity against the
 system's dynamic documentation (SRS documents updated
 iteratively). Ultimately, this integration harmonizes the generative
-capabilities of LLMs with defined architectural constraints,
-effectively transforming traceability from a passive, backward-looking
-tracking mechanism into an active, real-time remediation process.
+capabilities of LLMs with defined architectural constraints and
+can help shift traceability from a passive, backward-looking
+tracking mechanism toward an active, real-time remediation process.
 
 The MVC Test Orchestrator builds directly on these advances by
 embedding RAG-based semantic retrieval as its primary grounding
@@ -195,7 +194,7 @@ record-keeping activity, the proposed system uses SRS-derived
 requirements as a live semantic anchor against which generated code is
 continuously verified, closing the automation gap identified in current
 IR-based approaches. In this way, automated forward traceability from requirements to code---a
-gap that existing methods fail to close---is achieved through the combination
+gap that existing methods fail to close---is targeted through the combination
 of LLM-based extraction and structured architectural auditing
 \citep{dim2026mvc}.
 
@@ -216,7 +215,7 @@ and substantially enhance system reliability. Recent empirical work by
 autonomous remediation mechanisms can effectively address
 component-level failures in large-scale systems by leveraging
 generative AI for anomaly detection, code generation, and
-automated debugging. Such approaches significantly reduce the
+automated debugging. Such approaches can reduce the
 need for manual intervention while preserving core system
 functionality and operational efficiency.
 
@@ -264,7 +263,7 @@ in Section~\ref{sec:results} through the RSDA and RSR\textsubscript{e2e} metrics
 
 The deployment of AI agents within software engineering workflows is
 increasingly shifting away from fully autonomous ``black-box''
-approaches and toward Human-in-the-Loop (HITL) hybrid systems. \citet{Sera2025} emphasize that within dynamic,
+approaches and toward HITL hybrid systems. \citet{Sera2025} emphasize that within dynamic,
 self-managing architectures, human oversight during the ``Plan''
 phase of the classical Monitor, Analyze, Plan, Execute,
 Knowledge (MAPE-K) cycle \citep{Kephart2003} is essential for safeguarding
@@ -293,9 +292,9 @@ Orchestrator~\citep{dim2026mvc}. The preliminary architecture presented at the
 International Informatics and Software Engineering Conference (IISEC) constrained LLM outputs using structured, rule-based
 scaffolding, establishing the SRS document as the definitive source of
 truth. The present study extends this initial framework, as detailed in
-Section~\ref{sec:introduction}. Through these advancements, human-AI
-interaction is elevated from a passive validation checkpoint into a
-proactive, autonomous, and architecturally grounded management process.
+Section~\ref{sec:introduction}. Through these advancements, the system
+is intended to move human-AI interaction beyond a passive validation
+checkpoint toward a proactive, architecturally grounded management process.
 
 What distinguishes the current work from the HITL frameworks surveyed
 here is the role of human oversight in the process. In most HITL
@@ -321,7 +320,7 @@ coherence. The MVC Test Orchestrator is proposed to address this
 combination of limitations. By grounding code generation in
 SRS-derived requirements through RAG-based semantic retrieval,
 enforcing MVC architectural boundaries through AST-based static
-analysis, and embedding human oversight at each decision point through
+analysis, and providing human oversight checkpoints at key decision points through
 a HITL design, the proposed system offers an integrated response to
 challenges that existing approaches address only in isolation. Rather
 than optimizing a single dimension of the development pipeline, the

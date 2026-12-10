@@ -31,8 +31,8 @@ This pattern is increasingly described as ``vibe
 coding''~\citep{Fawzy2025}, an approach where developers rely heavily
 on LLM outputs, generating code based on momentary decisions
 rather than adhering to a defined architecture. The underlying danger is
-that the generated code may function correctly in isolation, a function
-may yield the correct output, a class may behave as expected, yet when
+that the generated code may function correctly in isolation (a function
+may yield the correct output, a class may behave as expected); yet when
 these components are integrated, the resulting structure often
 contradicts the project's architectural principles and silently violates
 inter-layer boundaries. LLM-generated code has been found to contain
@@ -59,7 +59,7 @@ can accumulate into long-term drift. Addressing this upstream,
 point-of-generation problem, rather than measuring erosion's longitudinal
 accumulation, is therefore the specific focus of the present study.
 
-Existing tools have failed to mitigate this problem fully. Traditional
+Existing tools only partially address this problem. Traditional
 static analysis tools, such as SonarQube~\citep{SonarQube} and
 Checkstyle~\citep{Checkstyle}, excel at detecting low-level syntactic
 and stylistic anomalies; however, they largely overlook high-level
@@ -82,18 +82,20 @@ integrity across the AI-assisted development workflow and built on an
 ``Architecture-First'' philosophy, wherein all design and code
 generation decisions are anchored to and constrained by the SRS before
 any implementation step begins. Concretely, the framework: (i)~extracts
-MVC components from unstructured SRS text via RAG-grounded multi-agent
-orchestration (\texttt{/extract}); (ii)~generates rule-based project
+MVC components from unstructured SRS text through Retrieval-Augmented
+Generation (RAG) and multi-agent orchestration (\texttt{/extract}); (ii)~generates rule-based project
 scaffolds that enforce MVC layer boundaries at the file-system level
 (\texttt{/scaffold}); (iii)~detects inter-layer architectural violations
-through AST-based static analysis (\texttt{/audit}); and
+through Abstract Syntax Tree (AST)-based static analysis (\texttt{/audit}); and
 (iv)~autonomously remediates identified violations within the boundaries
 of the established Architectural Map (\texttt{/fix}). The system
 establishes the SRS document as the single source of truth, governing
 this entire workflow from requirements analysis through autonomous
 remediation. Rather than functioning as a fully autonomous black box,
 the system employs a Human-in-the-Loop (HITL) architecture that
-preserves developer oversight and strategic authority at every stage,
+preserves developer oversight and strategic authority at every stage
+(available but not exercised in the reported experiments;
+Section~\ref{sec:experiment_design}),
 acknowledging that LLM-based agents can approximate but not fully
 guarantee rule-bound behavior. Underlying these mechanisms is what we
 term a Safety-Layered Architecture: rule-based components (scaffolding,
@@ -101,10 +103,10 @@ AST-based auditing) are interleaved with the LLM's generative steps,
 aiming to bound their stochastic variability within verifiable
 architectural constraints.
 
-\smallskip\noindent\textbf{Scope.} The prototype is intended to support MVC structural conformance in newly generated Python artifacts. The study does not observe the longitudinal evolution of a production codebase and therefore does not directly measure architecture erosion, architectural drift over time, or technical-debt accumulation.
+\paragraph{Scope.} The prototype is intended to support MVC structural conformance in newly generated Python artifacts. The study does not observe the longitudinal evolution of a production codebase and therefore does not directly measure architecture erosion, architectural drift over time, or technical-debt accumulation.
 
 This paper makes three contributions. First, we present a multi-agent
-architecture that automates the complete MVC lifecycle, from SRS
+architecture that automates an SRS-to-code MVC workflow, from SRS
 ingestion to self-healing remediation. This architecture combines
 RAG-based semantic grounding with rule-based scaffolding and AST-driven
 auditing under a HITL oversight protocol. Second, we introduce an
@@ -132,4 +134,4 @@ Section~\ref{sec:limitations} addresses the limitations and threats to validity,
 concludes the study, and Section~\ref{sec:future} outlines potential directions for
 future research.
 
-\smallskip\noindent\textbf{Extension beyond the preliminary conference paper.} This journal article substantially extends the five-case preliminary study reported by \cite{dim2026mvc}. The evaluation corpus is expanded from 5 to 20 SRS documents, and the architecture is redesigned around three specialized Architect Agents instead of one. This study also adds an autonomous remediation stage that was not present in the conference version, and replaces the earlier AI-as-a-Judge evaluation with a five-expert human panel supported by an Inter-Rater Reliability analysis. The evaluation framework itself grows from five simple metrics to eight, organized around five research questions (RQ1--RQ5) not present in the earlier work. The conference paper is cited wherever the original extraction and scaffolding concepts are described; reused material is limited to the underlying problem framing, the core RAG mechanism, and the public code repository.
+\paragraph{Extension beyond the preliminary conference paper.} This journal article substantially extends the five-case preliminary study reported by \cite{dim2026mvc}. The evaluation corpus is expanded from 5 to 20 SRS documents, and the architecture is redesigned around three specialized Architect Agents instead of one. This study also adds an autonomous remediation stage that was not present in the conference version, and replaces the earlier AI-as-a-Judge evaluation with a five-expert human panel supported by an Inter-Rater Reliability analysis. The evaluation framework itself grows from five simple metrics to eight, organized around five research questions (RQ1--RQ5) not present in the earlier work. The conference paper is cited wherever the original extraction and scaffolding concepts are described; reused material is limited to the underlying problem framing, the core RAG mechanism, and the public code repository.

@@ -1,17 +1,18 @@
 \section{Experiments}
 \label{sec:experiment}
 
-Following the detailed exposition of the \textit{MVC Test Orchestrator}'s multi-agent architecture, RAG-driven knowledge extraction, and structured control mechanisms in Section~\ref{sec:methodology}, this section presents an experimental evaluation of the system's performance across 20 distinct SRS documents.
+Following the detailed exposition of the \textit{MVC Test Orchestrator}\/'s multi-agent architecture, RAG-driven knowledge extraction, and structured control mechanisms in Section~\ref{sec:methodology}, this section presents an experimental evaluation of the system's performance across 20 distinct SRS documents.
 
 \subsection{Research Questions and Experiment Design}
+\label{sec:experiment_design}
 
-The evaluation is structured around five core Research Questions (RQs) that collectively assess the framework's architectural extraction score, layered compliance enforcement, autonomous remediation effectiveness, human-AI agreement, and stochastic output consistency:
+The evaluation is structured around five core Research Questions (RQs) that collectively assess the framework's architectural extraction, layered compliance enforcement, autonomous remediation effectiveness, human-AI agreement, and stochastic output consistency:
 
 \begin{itemize}
-    \item \textbf{RQ1 (Architectural Extraction Score):} To what extent can the system accurately isolate Model, View, and Controller components from unstructured, raw SRS documents?
+    \item \textbf{RQ1 (Architectural Extraction):} To what extent can the system accurately isolate Model, View, and Controller components from unstructured, raw SRS documents?
     \item \textbf{RQ2 (Layered Compliance):} To what degree does the proposed multi-agent architecture preserve the separation of concerns and enforce isolation between MVC layers?
     \item \textbf{RQ3 (Remediation Effectiveness):} How effective is the Constrained Remediation Phase in rectifying identified architectural violations while maintaining fidelity to the original requirements?
-    \item \textbf{RQ4 (Human-AI Agreement):} To what extent are the autonomously generated architectural designs deemed accurate, sufficient, and industrially viable by expert software engineers?
+    \item \textbf{RQ4 (Human-AI Agreement):} To what extent are the autonomously generated architectural designs deemed accurate and sufficient by expert software engineers (expert-rated adequacy)?
     \item \textbf{RQ5 (Consistency and Reliability):} What is the system's stochastic variance and output consistency when subjected to identical inputs across multiple iterations?
 \end{itemize}
 
@@ -20,15 +21,15 @@ in Table~\ref{tab:srs_dataset}.
 
 For each experimental scenario, the system executed the complete operational workflow: requirement synthesis
 (Phase I), architectural design inference (Phase II), rule-based scaffolding (Phase III), and code generation coupled
-with AST-based verification (Phase IV). To quantify the system’s ability to constrain stochastic LLM variance
-(RQ5), the architectural derivation phase was repeated three times for each SRS using identical model parameters
-(temperature, top-p) and prompts. A Consistency Score was subsequently calculated by comparing the component name sets produced across the three independent runs using a set-intersection-based consistency metric (Eq.~\ref{eq:cs}).
+with AST-based verification (Phase IV). To characterize run-to-run variability of the LLM-generated artifacts
+(RQ5), the architectural derivation phase was repeated three times for each SRS using the same model configuration (API-default sampling parameters; temperature and top-p
+were not set explicitly) and prompts. A Consistency Score was subsequently calculated by comparing the component name sets produced across the three independent runs using a set-intersection-based consistency metric (Eq.~\ref{eq:cs}).
 To objectively evaluate the human-AI agreement and populate the Architectural Component Extraction Score (ACES), a validation protocol was implemented in which expert software engineers evaluated the autonomously generated MVC components using a structured, multi-dimensional Evaluation Rubric. The HITL checkpoints were available at each phase boundary but were not exercised during these experiments; the pipeline was executed in fully automated mode to isolate the system's autonomous capabilities. Accordingly, this study does not estimate the effect of human intervention on output quality, time, or acceptance.
 
 % --- DATASET TABLE ---
 \begin{table}[htbp]
 \centering
-\caption{Descriptive metadata of the 20 Software Requirements Specification (SRS) documents used in the experiments.}
+\caption{Descriptive metadata of the 20 SRS documents used in the experiments.}
 \label{tab:srs_dataset}
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{l>{\raggedright\arraybackslash}p{4.3cm}cccc}
@@ -69,11 +70,11 @@ SDK~\citep{googlegenai2025} for LLM interactions, Python's
 built-in \texttt{ast} module for AST-based static analysis, and 
 the \texttt{bert\_score} library~\citep{zhang2019bertscore} for 
 semantic consistency evaluation. All agents operated on identical 
-prompts and model hyperparameters across experimental runs to 
-support reproducibility. Given identical SRS input, model 
-parameters, and prompts, the pipeline is expected to produce 
-consistent \texttt{requirements\_analysis.json} and 
-\texttt{architecture\_map.json} artifacts, as quantified by the 
+prompts and the same API-default model configuration across experimental runs to 
+support reproducibility. Given identical SRS input, prompts, and model 
+configuration, the run-to-run consistency of the 
+\texttt{requirements\_analysis.json} and 
+\texttt{architecture\_map.json} artifacts is quantified by the 
 Consistency Score metric (Eq.~\ref{eq:cs}). The 
 rule-based scaffolding and AST-based auditing phases do not involve
 LLM inference and are expected to produce consistent outputs across
@@ -85,7 +86,7 @@ Table~\ref{tab:reproducibility} consolidates the configuration parameters requir
 
 \begin{table}[htbp]
 \centering
-\caption{Reproducibility configuration. Pipeline parameters are sourced directly from \texttt{core/config.py} in the public repository~\citep{mvctestorchestrator2026}; BERTScore evaluation parameters are reported below for methodological transparency.}
+\caption{Reproducibility configuration. Pipeline parameters are sourced directly from \texttt{src/core/config.py} in the public repository~\citep{mvctestorchestrator2026}; BERTScore evaluation parameters are reported below for methodological transparency.}
 \label{tab:reproducibility}
 \renewcommand{\arraystretch}{1.2}
 \begin{tabularx}{\textwidth}{@{} l >{\raggedright\arraybackslash}X @{}}
@@ -93,10 +94,14 @@ Table~\ref{tab:reproducibility} consolidates the configuration parameters requir
 \textbf{Parameter} & \textbf{Value} \\
 \midrule
 LLM model identifier     & \texttt{gemini-2.5-flash} \\
+LLM temperature (LLM sampling) & API default (not set explicitly in code) \\
+LLM top-\textit{p} (LLM sampling) & API default (not set explicitly in code) \\
+LLM top-\textit{k} (LLM sampling) & API default (not set explicitly in code) \\
+LLM max output tokens (LLM sampling) & API default (not set explicitly in code) \\
 Embedding model          & \texttt{distiluse-base-multilingual-cased-v1} \\
 Chunk size               & 1{,}000 characters \\
 Chunk overlap            & 100 characters \\
-Retrieval top-\textit{k} & 5 \\
+Retrieval top-\textit{k} (RAG retrieval) & 10 (requirements analysis); 5 (other retrieval calls: Model, Controller, and View Architect Agents and code generation) \\
 Vector store collection  & \texttt{srs\_collection} (user-provided) \\
 BERTScore model          & \texttt{roberta-large} (\texttt{lang=`en'}) \\
 BERTScore settings       & \texttt{rescale\_with\_baseline=False}, \texttt{idf=False} \\
@@ -159,7 +164,7 @@ Hallucination Control & Adherence to the Zero-Inference policy; no fabricated sc
 Score_{final} = \frac{1}{4N} \sum_{j=1}^{N} \sum_{i=1}^{4} C_{i,j}
 \end{equation}
 
-Where $C_{i,j} \in [0, 5]$ represents the score assigned to the $i$-th criterion by the $j$-th expert. For readability alongside the study's other percentage-based metrics, $Score_{final}$ is additionally reported on a 0--100 scale as $(Score_{final}/5) \times 100$; this rescaled value, rather than a proportion of successful outcomes, is what is reported as ``ACES'' throughout this paper (e.g., 74.0\% corresponds to $Score_{final} = 3.70$). A high $Score_{final}$ (approaching 5) indicates that the system accurately extracts the corresponding MVC components from the SRS, providing a positive answer to \textbf{RQ1}. Conversely, a low score reveals systematic extraction failures in that layer. \textbf{RQ4} is addressed separately, through the inter-rater reliability of the five experts' scores rather than the score magnitude itself (Section~\ref{sec:discussion_rq4}): high agreement among experts supports the reliability of the ACES scores as a valid measure of industrial viability, whereas low agreement would undermine confidence in that interpretation. The aggregate BERTScore and ACES values across all 20 SRS documents are reported in the first two rows of Table~\ref{tab:end_to_end_performance}.
+Where $C_{i,j} \in [0, 5]$ represents the score assigned to the $i$-th criterion by the $j$-th expert. For readability alongside the study's other percentage-based metrics, $Score_{final}$ is additionally reported on a 0--100 scale as $(Score_{final}/5) \times 100$; this rescaled value, rather than a proportion of successful outcomes, is what is reported as ``ACES'' throughout this paper (e.g., 74.0\% corresponds to $Score_{final} = 3.70$). A high $Score_{final}$ (approaching 5) indicates that the system accurately extracts the corresponding MVC components from the SRS, providing a positive answer to \textbf{RQ1}. Conversely, a low score reveals systematic extraction failures in that layer. \textbf{RQ4} is addressed separately, through the inter-rater reliability of the five experts' scores, quantified by the intraclass correlation coefficient (ICC), rather than the score magnitude itself (Section~\ref{sec:discussion_rq4}): high agreement among experts supports the reliability of the ACES scores as a valid measure of expert-rated adequacy, whereas low agreement would undermine confidence in that interpretation. The aggregate BERTScore and ACES values across all 20 SRS documents are reported in the first two rows of Table~\ref{tab:end_to_end_performance}.
 
 \subsubsection{Enforcement of Layered Compliance (RQ2)}
 
@@ -180,7 +185,7 @@ SER = \left( \frac{\text{Number of Structural Errors}}{\text{Total Generated Fil
 \end{enumerate}
 Dynamic imports, reflection, runtime monkey patching, and framework-generated dependencies are outside the supported scope of these checks.
 
-To establish ground truth for violation detection, a controlled fault-injection protocol was used: for each SRS document, a known number of MVC-isolation violations spanning the four supported rule categories (layer leakage, illegal cross-layer imports, business logic displacement, and undefined action calls) were deliberately introduced into the generated codebase. For example, a Layer Leakage violation was injected by inserting a direct call from a View-layer file to a Model-layer class's persistence method, bypassing the Controller. The complete per-category injection counts and outcomes for all 20 SRS documents are provided in the disaggregated dataset (see Data Availability). The AST-based static analyzer was then run against this modified codebase, and its output was compared against the injected ground truth. Violation Detection Recall (VDR) quantifies the proportion of injected violations that were correctly flagged (Eq.~\ref{eq:vdr}). Alert Confirmation Precision (ACP) quantifies the proportion of all reported alerts---including any raised on unmodified, clean code regions---that corresponded to a true injected violation (Eq.~\ref{eq:acp}). The F1 score (Eq.~\ref{eq:vdf1}) summarizes the trade-off between the two.
+\label{sec:fault_injection}To establish ground truth for violation detection, a controlled fault-injection protocol was used: for each SRS document, a known number of MVC-isolation violations spanning the four supported rule categories (layer leakage, illegal cross-layer imports, business logic displacement, and undefined action calls) were deliberately introduced into the generated codebase. For example, a Layer Leakage violation was injected by inserting a direct call from a View-layer file to a Model-layer class's persistence method, bypassing the Controller. The complete per-category injection counts and outcomes for all 20 SRS documents are provided in the disaggregated dataset (see the Data availability statement). The AST-based static analyzer was then run against this modified codebase, and its output was compared against the injected ground truth. Violation Detection Recall (VDR) quantifies the proportion of injected violations that were correctly flagged (Eq.~\ref{eq:vdr}). Alert Confirmation Precision (ACP) quantifies the proportion of all reported alerts---including any raised on unmodified, clean code regions---that corresponded to a true injected violation (Eq.~\ref{eq:acp}), where TP (true positives) are alerts that match an injected violation and FP (false positives) are all other reported alerts. The F1 score (Eq.~\ref{eq:vdf1}) summarizes the trade-off between the two.
 
 \begin{subequations}
 \begin{equation} \label{eq:vdr}
@@ -196,7 +201,7 @@ F1 = \frac{2 \times ACP \times VDR}{ACP + VDR}
 \end{equation}
 \end{subequations}
 
-The combination of SER, VDR, and ACP provides the direct empirical evidence required to answer \textbf{RQ2}. A low SER indicates that the Scaffolder faithfully preserves the MVC structure defined in the Architectural Map Artifact, indicating that the system supports layered compliance at the implementation level. Conversely, a high SER reveals structural translation failures. Similarly, a high VDR indicates that the AST-based static analyzer accurately identifies MVC violations, supporting separation of concerns detection; a low VDR would suggest that violations go undetected, undermining architectural integrity. A high ACP indicates that reported alerts are trustworthy and rarely raised on clean code. The SER, VDR, and ACP results across all 20 SRS documents are reported in rows 3--4 of Table~\ref{tab:end_to_end_performance} and in Table~\ref{tab:execution_results}.
+The combination of SER, VDR, and ACP provides the direct empirical evidence required to answer \textbf{RQ2}. A low SER indicates that the Scaffolder faithfully preserves the MVC structure defined in the Architectural Map Artifact, indicating that the system supports layered compliance at the implementation level. Conversely, a high SER reveals structural translation failures. Similarly, a high VDR indicates that the AST-based static analyzer accurately identifies MVC violations, supporting separation of concerns detection; a low VDR would suggest that violations go undetected, undermining architectural integrity. A high ACP indicates that reported alerts are trustworthy and rarely raised on clean code. The SER, VDR, and ACP results across all 20 SRS documents are reported in rows 3--5 of Table~\ref{tab:end_to_end_performance} and in Table~\ref{tab:execution_results}.
 
 \subsubsection{Effectiveness of Autonomous Remediation (RQ3)}
 
@@ -214,15 +219,15 @@ RSR_{e2e} = \left( \frac{\text{Successfully Repaired Violations}}{\text{Total In
 \end{equation}
 \end{subequations}
 
-RSDA (Eq.~\ref{eq:rsda}) characterizes repair effectiveness conditional on detection, whereas RSR\textsubscript{e2e} (Eq.~\ref{eq:rsr_e2e}) reports end-to-end repair success against the full set of injected ground-truth violations, including any that were missed at the detection stage. A high RSDA indicates that the Constrained Remediation Phase successfully heals detected architectural violations while preserving the fidelity of the original design, providing a positive answer to \textbf{RQ3}. Conversely, a low RSDA or RSR\textsubscript{e2e} reveals that the Fixer Agent fails to autonomously resolve violations---either due to insufficient architectural constraint guidance or upstream misses at the detection stage---exposing a critical limitation in the system's self-healing capacity. The aggregate RSDA and RSR\textsubscript{e2e} across all 20 SRS documents are reported in row 5 of Table~\ref{tab:end_to_end_performance} and in Table~\ref{tab:execution_results}.
+RSDA (Eq.~\ref{eq:rsda}) characterizes repair effectiveness conditional on detection, whereas RSR\textsubscript{e2e} (Eq.~\ref{eq:rsr_e2e}) reports end-to-end repair success against the full set of injected ground-truth violations, including any that were missed at the detection stage. A high RSDA indicates that the Constrained Remediation Phase successfully heals detected architectural violations, providing a positive answer to \textbf{RQ3}. Conversely, a low RSDA or RSR\textsubscript{e2e} reveals that the Fixer Agent fails to autonomously resolve violations---either due to insufficient architectural constraint guidance or upstream misses at the detection stage---exposing a critical limitation in the system's self-healing capacity. RSDA is reported in row 6 of Table~\ref{tab:end_to_end_performance}; RSDA and RSR\textsubscript{e2e} are reported per SRS in Table~\ref{tab:execution_results}.
 
 \subsubsection{System Stability and Output Consistency (RQ5)}
 
 To evaluate output stability across multiple runs, this subsubsection introduces a metric that quantifies the system's run-to-run variance when processing identical inputs, addressing \textbf{RQ5}.
 
-\textbf{Consistency Score (CS):} To evaluate stochastic consistency, the pipeline was executed three independent times per SRS, and the Requirements Analysis and Architectural Map Artifacts generated in Phases I and II (Fig.~\ref{fig:32}, Fig.~\ref{fig:33}) were compared across runs. This metric assesses the structural variance of these outputs across iterations utilizing identical SRS inputs, model parameters, and prompts. 
+\textbf{Consistency Score (CS):} To evaluate stochastic consistency, the pipeline was executed three independent times per SRS, and the Requirements Analysis and Architectural Map Artifacts generated in Phases I and II (Fig.~\ref{fig:32}, Fig.~\ref{fig:33}) were compared across runs. This metric assesses the structural variance of these outputs across iterations utilizing identical SRS inputs, prompts, and the same API-default model configuration. 
 
-In an optimal scenario, the system is expected to derive the identical foundational components across all iterations. While minor nomenclature variances are accepted as natural byproducts of an LLM's generative flexibility, the macro-architectural skeleton should remain stable. A high Consistency Score indicates that the system effectively mitigates hallucination risks and consistently produces a faithful architectural blueprint.
+In an optimal scenario, the system is expected to derive the identical foundational components across all iterations. While minor nomenclature variances are accepted as natural byproducts of an LLM's generative flexibility, the macro-architectural skeleton should remain stable. A high Consistency Score indicates that the LLM-driven phases produce stable component sets across runs; CS does not measure hallucination or fidelity to the SRS.
 
 \begin{equation} \label{eq:cs}
 CS = \frac{|S_1 \cap S_2 \cap S_3|}{|S_1 \cup S_2 \cup S_3|} \times 100
@@ -230,7 +235,7 @@ CS = \frac{|S_1 \cap S_2 \cap S_3|}{|S_1 \cup S_2 \cup S_3|} \times 100
 
 where $S_1$, $S_2$, and $S_3$ denote the sets of component names produced in the three independent runs for a given SRS document and MVC layer. Component names were compared as extracted from the generated JSON artifacts. The overall CS of an SRS is the unweighted mean of its Model, View and Controller scores.
 
-A high CS indicates that the system produces stable, reproducible architectural blueprints across identical inputs, demonstrating that its rule-based constraint mechanisms effectively counteract the inherent stochasticity of LLMs and providing a positive answer to \textbf{RQ5}. Conversely, a low CS reveals high sensitivity to LLM stochastic variance, indicating that the system's outputs are unreliable across runs and cannot serve as a dependable foundation for reproducible software generation. The aggregate CS across all 20 SRS documents is reported in the final row of Table~\ref{tab:end_to_end_performance}.
+A high CS indicates stable architectural blueprints across identical inputs under the tested model configuration, providing a positive answer to \textbf{RQ5}. Conversely, a low CS reveals high sensitivity to LLM stochastic variance, indicating that the system's outputs are unreliable across runs and cannot serve as a dependable foundation for reproducible software generation. The aggregate CS across all 20 SRS documents is reported in the final row of Table~\ref{tab:end_to_end_performance}.
 
 \subsubsection{Metric-to-RQ Mapping Summary}
 
@@ -249,15 +254,15 @@ RQ1 & BERTScore & High semantic similarity between source SRS text and generated
 \midrule
 RQ1 & ACES (MES / CES / VES) & MVC components are accurately extracted from the SRS across all three layers & Systematic extraction failures in one or more layers \\
 \midrule
-RQ4 & Inter-Rater Reliability (ICC(A,5)) & Expert raters agree closely with each other, supporting the reliability of the ACES scores as a measure of industrial viability & Low agreement among experts would undermine confidence in ACES as a valid measure of industrial viability \\
+RQ4 & Inter-Rater Reliability (ICC(A,5)) & Expert raters agree closely with each other, supporting the reliability of the ACES scores as a measure of expert-rated adequacy & Low agreement among experts would undermine confidence in ACES as a valid measure of expert-rated adequacy \\
 \midrule
 RQ2 & SER$^*$ ($\downarrow$ better) & \textit{(undesirable)} Structural errors indicate that the Scaffolder fails to faithfully translate the Architectural Map & \textit{(desirable)} Zero structural errors indicate that rule-based scaffolding supports MVC compliance at the file-system level \\
 \midrule
 RQ2 & VDR / ACP & AST-based static analyzer reliably flags injected MVC violations (VDR) with few false alarms on clean code (ACP), on the fault-injection benchmark, indicating support for separation of concerns & Injected violations go undetected (low VDR) or clean code triggers excessive false alarms (low ACP), undermining the architectural integrity of the generated codebase \\
 \midrule
-RQ3 & RSDA / RSR\textsubscript{e2e} & Fixer Agent autonomously heals detected violations (RSDA) and the majority of all injected violations end-to-end (RSR\textsubscript{e2e}), indicating effective architectural self-healing & System cannot autonomously remediate violations; architectural drift persists after the repair cycle \\
+RQ3 & RSDA / RSR\textsubscript{e2e} & Fixer Agent autonomously heals detected violations (RSDA) and the majority of all injected violations end-to-end (RSR\textsubscript{e2e}), indicating successful architectural re-audit after repair & System cannot autonomously remediate violations; architectural drift persists after the repair cycle \\
 \midrule
-RQ5 & CS & Outputs are stable and reproducible across identical runs; rule-based constraints successfully suppress LLM stochasticity & High run-to-run variance; system cannot serve as a reliable foundation for reproducible software generation \\
+RQ5 & CS & Outputs are stable across identical runs under the tested configuration & High run-to-run variance; system cannot serve as a reliable foundation for reproducible software generation \\
 \bottomrule
 \multicolumn{4}{@{}p{\linewidth}@{}}{\small $^*$\textit{SER is an error rate: a value of 0\% is optimal; see also the note in Table~\ref{tab:end_to_end_performance}.}} \\
 \end{tabularx}
